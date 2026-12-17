@@ -1,0 +1,12 @@
+# 绝对禁止上传个人本地备份（含 Cookies 登录态与 Sessions 窗口会话记录）
+backups/
+
+# 本地机器自动记忆的浏览器路径配置与自检临时文件
+browser_paths.ini
+selftest_*.txt
+*.bak
+*.log
+*.pdb
+
+# 编译产物由本地一键编译或 GitHub Actions Releases 自动构建分发
+*.exe

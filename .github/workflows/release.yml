@@ -1,0 +1,44 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Compile with built-in .NET Framework csc.exe
+        shell: powershell
+        run: |
+          $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $csc /nologo /target:winexe /optimize+ /codepage:65001 /out:"TabSafe-Cleaner-留窗清.exe" /r:System.dll /r:System.Core.dll /r:System.Management.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll "src\Program.cs"
+          if ($LASTEXITCODE -ne 0) { throw "Compilation failed with exit code $LASTEXITCODE" }
+
+      - name: Run headless read-only self-test
+        shell: powershell
+        run: |
+          $p = Start-Process -FilePath ".\TabSafe-Cleaner-留窗清.exe" -ArgumentList "--self-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Self-test failed with exit code $($p.ExitCode)" }
+          if (Test-Path ".\selftest_last.txt") { Remove-Item ".\selftest_last.txt" -Force }
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TabSafe-Cleaner
+          path: TabSafe-Cleaner-留窗清.exe
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: TabSafe-Cleaner-留窗清.exe
+          generate_release_notes: true
