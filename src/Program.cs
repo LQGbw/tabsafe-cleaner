@@ -1742,6 +1742,17 @@ namespace BrowserCacheDoctor
         private void InitializeUi()
         {
             this.Text = "留窗清 TabSafe Cleaner —— 浏览器缓存诊断与无损透明清理工具（保登录 / 自动恢复全部窗口）";
+            try
+            {
+                Icon exeIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+                if (exeIcon != null)
+                {
+                    this.Icon = exeIcon;
+                }
+            }
+            catch
+            {
+            }
             this.Font = new Font("Microsoft YaHei UI", 9.0F, FontStyle.Regular);
             this.AutoScaleMode = AutoScaleMode.None;
 

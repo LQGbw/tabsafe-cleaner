@@ -1,7 +1,13 @@
-# 留窗清 TabSafe Cleaner
+<p align="center">
+  <img src="assets/logo.png" alt="留窗清 TabSafe Cleaner Logo" width="116" />
+</p>
 
-> **不丢窗口、不掉登录** 的 Windows 浏览器（Chrome / Edge）病因诊断与底层顽固缓存秒级解锁清理工具。  
-> **零第三方依赖** · 原生 C# WinForms 构建 · 单文件仅 ~65 KB
+<h1 align="center">留窗清 TabSafe Cleaner</h1>
+
+<p align="center">
+  <strong>不丢窗口、不掉登录</strong> 的 Windows 浏览器（Chrome / Edge）病因诊断与底层顽固缓存秒级解锁清理工具。<br/>
+  <strong>零第三方依赖</strong> · 原生 C# WinForms 构建 · 单文件免安装
+</p>
 
 ---
 
